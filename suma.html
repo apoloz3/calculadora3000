@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #101010, #bdc3cd);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fff;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        button {
+            background-color: #96a1b4;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: #1c1b1d;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Resultado de la operación</h1>
+        <h2 id="mostrar"></h2>
+        <button onclick="volver()">Volver</button>
+    </div>
+
+    <script>
+        let resultado=localStorage.getItem("resultado");
+        let mostrar=document.getElementById("mostrar");
+
+        if (resultado!==null) {
+            mostrar.textContent="El resultado es: "+resultado;
+        } else {
+            mostrar.textContent="No hay resultado disponible.";
+        }
+        function volver(){
+            window.location.href="index.html";
+        }
+    </script>
+</body>
+</html>

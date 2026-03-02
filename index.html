@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora</h1>
+        <div class="input-group">
+            <input type="number" id="n1" placeholder="numero1">
+            <input type="number" id="n2" placeholder="numero2">
+        </div>
+        <div class="operation">
+            <button id="suma" onclick="calcular('suma')">+</button>
+            <button id="resta" onclick="calcular('resta')">-</button>
+            <button id="multiplicacion" onclick="calcular('multiplicacion')">×</button>
+            <button id="division" onclick="calcular('division')">÷</button>
+        </div>
+        <button class="clear-btn" id="clear" onclick="limpiar()">Limpiar</button>
+        <div id="resultado" style="margin-top:15px; font-size:18px; color:#333;"></div>
+    </div>
+
+    <script>
+        function calcular(operacion){
+            let numero1 = parseFloat(document.getElementById("n1").value) || 0;
+            let numero2 = parseFloat(document.getElementById("n2").value) || 0;
+            let total;
+
+            if(operacion === "suma") total = numero1 + numero2;
+            else if(operacion === "resta") total = numero1 - numero2;
+            else if(operacion === "multiplicacion") total = numero1 * numero2;
+            else if(operacion === "division") total = numero2 !== 0 ? numero1 / numero2 : "No se puede dividir entre 0";
+
+            localStorage.setItem("resultado", total);
+            window.location.href = "suma.html";
+        }
+        function limpiar(){
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("resultado").innerText = "";
+            document.getElementById("num1").focus();
+        }
+    </script>
+</body>
+</html>
